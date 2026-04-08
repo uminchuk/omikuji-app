@@ -1,0 +1,206 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+}
+
+.introSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 1s ease-out;
+}
+
+.title {
+  color: var(--accent-gold);
+  font-size: 3.5rem;
+  text-shadow: var(--glow-gold);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 4rem;
+}
+
+.omikujiContainer {
+  position: relative;
+  width: 200px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 4rem;
+  cursor: pointer;
+}
+
+.cylinder {
+  width: 140px;
+  height: 280px;
+  background: linear-gradient(135deg, #1f0b0b, #0c0202);
+  border: 1px solid var(--accent-red);
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 0 30px rgba(178,34,34,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  position: relative;
+}
+
+.cylinder::before {
+  content: '御\A神\A籤';
+  white-space: pre-wrap;
+  color: var(--accent-gold);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+  line-height: 1.2;
+}
+
+.shaking {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-3deg); }
+  20%, 80% { transform: translate3d(4px, 0, 0) rotate(5deg); }
+  30%, 50%, 70% { transform: translate3d(-8px, -10px, 0) rotate(-5deg); }
+  40%, 60% { transform: translate3d(8px, 10px, 0) rotate(5deg); }
+}
+
+.button {
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 1.2rem 4rem;
+  font-size: 1.2rem;
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.05);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; height: 100%; width: 0%;
+  background: var(--accent-gold);
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: -1;
+}
+
+.button:hover {
+  color: var(--background);
+  box-shadow: var(--glow-gold);
+}
+
+.button:hover::before {
+  width: 100%;
+}
+
+.resultCard {
+  background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 4rem;
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.resultCard::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(transparent, var(--accent-gold), transparent 30%);
+  animation: rotate 4s linear infinite;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.rarity {
+  font-family: 'Cinzel', serif;
+  color: var(--accent-red);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.fortuneTitle {
+  font-size: 5rem;
+  color: var(--accent-gold);
+  margin-bottom: 2rem;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+  font-weight: 300;
+}
+
+.description {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  line-height: 2;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.rerollContainer {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.rerollText {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.rerollButton {
+  background: rgba(178, 34, 34, 0.1);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  padding: 1rem 3rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.1em;
+}
+
+.rerollButton:hover {
+  background: var(--accent-red);
+  color: #fff;
+  box-shadow: var(--glow-red);
+}
